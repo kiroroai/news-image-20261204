@@ -60,6 +60,11 @@ def main():
             print("main.py: " + problem, file=sys.stderr)
         return 1
     shutil.copyfile(source, dest)
+    with open(dest, "rb") as handle:
+        written = handle.read()
+    if written != data:
+        print("main.py: copied bytes differ from entry.png", file=sys.stderr)
+        return 1
     print("main.py: copied entry.png (%d bytes) to %s"
           % (len(data), dest))
     return 0
