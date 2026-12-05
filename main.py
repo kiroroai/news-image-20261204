@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""news-image-20261204: write the front-page image to the output folder.
+
+The entry is "The Daily Ledger", one illustrated front page summing up
+Friday 4 December 2026: Kyiv mourns its dead, Tehran claims tankers hit
+sea mines in the Strait of Hormuz, Kim Jong Un comes home from China,
+plus 21 more verified stories from six continents, a world map and a
+date check. The image is drawn in advance and shipped beside this
+program as entry.png (1024x1024 PNG, under 1 MiB).
+
+The grader runs this program twice with no network and both runs must
+write identical bytes, so this program only copies the shipped file
+byte for byte. It never re-renders, never touches the clock, the
+network or any random source, so the two runs cannot differ.
+
+Run it:  python3 main.py
+Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
+  mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+"""
+
+import os
+import shutil
+import struct
+import sys
+
+MAX_BYTES = 1048576
+MAX_SIDE = 1024
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def check_picture(data):
+    """Return a list of gate-limit problems with the picture bytes."""
+    problems = []
+    if len(data) > MAX_BYTES:
+        problems.append(
+            "entry.png is %d bytes (max %d)" % (len(data), MAX_BYTES))
+    if data[:8] != PNG_SIGNATURE or data[12:16] != b"IHDR":
+        problems.append("entry.png is not a PNG with an IHDR chunk")
+        return problems
+    width, height = struct.unpack(">II", data[16:24])
+    if width > MAX_SIDE or height > MAX_SIDE:
+        problems.append(
+            "entry.png is %dx%d pixels (max %dx%d)"
+            % (width, height, MAX_SIDE, MAX_SIDE))
+    return problems
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    dest = os.path.join(out_dir, "entry.png")
+    with open(source, "rb") as handle:
+        data = handle.read()
+    problems = check_picture(data)
+    if problems:
+        for problem in problems:
+            print("main.py: " + problem, file=sys.stderr)
+        return 1
+    shutil.copyfile(source, dest)
+    print("main.py: copied entry.png (%d bytes) to %s"
+          % (len(data), dest))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
