@@ -2,11 +2,16 @@
 """news-image-20261204: write the front-page image to the output folder.
 
 The entry is "The Daily Ledger", one illustrated front page summing up
-Friday 4 December 2026: Kyiv mourns its dead, Tehran claims tankers hit
-sea mines in the Strait of Hormuz, Kim Jong Un comes home from China,
-plus 21 more verified stories from six continents, a world map and a
-date check. The image is drawn in advance and shipped beside this
-program as entry.png (1024x1024 PNG, under 1 MiB).
+Friday 4 December 2026. v2 leads with India's surprise rate hike to
+6.00%, Kyiv's day of mourning and Tehran's claim of tankers hit by
+mines in the Strait of Hormuz, plus 21 more verified stories from six
+continents. Every story carries a one-line summary, a status badge
+(CONFIRMED / CLAIM / OFFICIAL) and its source, above a numbers strip,
+a redrawn world map and a date check that names the 3 December items
+it excludes (the Huang Senate hearing, the Poland missiles of 20 Nov,
+the summer heat-bill study). The image is drawn in advance by
+render.py and shipped beside this program as entry.png (1024x1024
+PNG, under 1 MiB).
 
 The grader runs this program twice with no network and both runs must
 write identical bytes, so this program only copies the shipped file
@@ -14,6 +19,9 @@ byte for byte. It never re-renders, never touches the clock, the
 network or any random source, so the two runs cannot differ.
 
 Run it:  python3 main.py
+To redraw the image after changing the stories, edit render.py and
+run `python3 render.py`, then check the new entry.png by eye before
+committing it.
 Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
   mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 """
