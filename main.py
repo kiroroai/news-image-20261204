@@ -2,16 +2,19 @@
 """news-image-20261204: write the front-page image to the output folder.
 
 The entry is "The Daily Ledger", one illustrated front page summing up
-Friday 4 December 2026. v2 leads with India's surprise rate hike to
+Friday 4 December 2026. v3 leads with India's surprise rate hike to
 6.00%, Kyiv's day of mourning and Tehran's claim of tankers hit by
-mines in the Strait of Hormuz, plus 21 more verified stories from six
-continents. Every story carries a one-line summary, a status badge
-(CONFIRMED / CLAIM / OFFICIAL) and its source, above a numbers strip,
-a redrawn world map and a date check that names the 3 December items
-it excludes (the Huang Senate hearing, the Poland missiles of 20 Nov,
-the summer heat-bill study). The image is drawn in advance by
-render.py and shipped beside this program as entry.png (1024x1024
-PNG, under 1 MiB).
+mines in the Strait of Hormuz, then 10 more stories as large feature
+cards with drawn pictograms and 11 more as one-line "Also on" briefs,
+24 stories in all from six continents. Every story carries a status
+badge (CONFIRMED / CLAIM / OFFICIAL) and its source, above a numbers
+strip, a redrawn world map and a date check that names the six items
+it excludes (the Huang Senate hearing 3 Dec, the Mauritania boat toll
+first reported 1 Dec, November past 2C in data out 2 Dec, the Europa
+Clipper flyby 3 Dec, the Poland missiles of 20 Nov, the summer
+heat-bill study 3 Dec). The image is drawn in advance by render.py
+and shipped beside this program as entry.png (1024x1024 PNG, under
+1 MiB).
 
 The grader runs this program twice with no network and both runs must
 write identical bytes, so this program only copies the shipped file

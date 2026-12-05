@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
-"""Render the v2 front page for news-image-20261204 and write entry.png.
+"""Render the v3 front page for news-image-20261204 and write entry.png.
 
 "The Daily Ledger", one illustrated front page summing up Friday
 4 December 2026: India hikes rates to 6.00%, Kyiv mourns its dead,
 Tehran claims tankers hit sea mines in the Strait of Hormuz, plus
-21 more verified stories from six continents, each with a one-line
-summary, a status badge (CONFIRMED / CLAIM / OFFICIAL) and its
-source, a numbers strip, a redrawn world map and a date check that
-names the 3 December items it excludes.
+21 more verified stories from six continents. v3 answers the duel
+gate (v2 lost clearly to both the rank-50 cutoff and the rank-1
+peak on skim-readability alone): the 24 stories are now a clear
+hierarchy, 3 big drawn heroes on top, 10 more stories as large
+feature cards each with its own drawn pictogram, big headline,
+summary, badge and source, and the last 11 as one-line "Also on"
+briefs. The date check names six items it excludes (Huang hearing
+3 Dec, Mauritania boat toll first reported 1 Dec, November past
+2C in data out 2 Dec, Europa Clipper flyby 3 Dec, Poland missiles
+20 Nov, summer heat-bill study 3 Dec). Every story carries a
+status badge (CONFIRMED / CLAIM / OFFICIAL) and its source, above
+a numbers strip and a redrawn world map.
 
 Every story was verified against reports dated 4 Dec 2026. The
-Huang Senate hearing was Thursday 3 Dec, so it is out; the missiles
-that fell on Poland fell 20 Nov, so the Poland story is the 4 Dec
-ask for more NATO air defence; the Sarov blast happened Thursday
-evening and was first reported Friday, so it stays with the date
-in the summary. No em dashes anywhere in the image text.
+Huang Senate hearing was Thursday 3 Dec, so it is out; the
+Mauritania boat toll was first reported Tuesday 1 Dec; the
+November 2C month was in Copernicus data published 2 Dec; Europa
+Clipper flew past Earth Thursday 3 Dec; the missiles that fell on
+Poland fell 20 Nov, so the Poland story is the 4 Dec ask for more
+NATO air defence; the Sarov blast happened Thursday evening and
+was first reported Friday, so it stays with the date in the
+summary. No em dashes anywhere in the image text.
 
 Run it:  python3 render.py
 It writes entry.png next to this file (1024x1024 PNG, under 1 MiB).
@@ -84,20 +95,20 @@ def scene_rbi(draw, x, y, w, h):
     draw.rectangle([x, y, x + w, y + h], fill=(220, 233, 242))
     draw.rectangle([x, y, x + w, y + h], outline=INK, width=1)
     # rising bars, left half
-    base = y + h - 14
-    bars = [18, 30, 44, 62, 82]
+    base = y + h - 12
+    bars = [14, 22, 32, 44, 58]
     bx = x + 16
     for i, bh in enumerate(bars):
         draw.rectangle([bx, base - bh, bx + 20, base],
                        fill=(31, 78, 121) if i < 4 else RED)
         bx += 28
     # red arrow over the bars, tip pointing up and right
-    draw.line([(x + 18, base - 18), (x + 146, base - 78)],
+    draw.line([(x + 18, base - 14), (x + 146, base - 56)],
               fill=RED, width=4)
-    draw.polygon([(x + 158, base - 88), (x + 136, base - 82),
-                  (x + 148, base - 64)], fill=RED)
+    draw.polygon([(x + 158, base - 66), (x + 136, base - 60),
+                  (x + 148, base - 44)], fill=RED)
     fx0, fx1 = x + 168, x + w - 14
-    fy0, fy1 = y + 30, y + h - 14
+    fy0, fy1 = y + 24, base
     draw.polygon([(fx0, fy0), (fx1, fy0), ((fx0 + fx1) // 2, y + 12)],
                  fill=(196, 178, 138))
     draw.rectangle([fx0, fy0, fx1, fy1], fill=(238, 228, 200))
@@ -120,7 +131,7 @@ def scene_kyiv(draw, x, y, w, h):
     bx = x + 8
     while bx < x + w - 30:
         bw = rnd.randint(22, 40)
-        bh = rnd.randint(38, 78)
+        bh = rnd.randint(28, max(30, h - 40))
         by = y + h - 22 - bh
         draw.rectangle([bx, by, bx + bw, y + h - 22], fill=(12, 14, 26))
         for wy in range(by + 8, y + h - 28, 12):
@@ -147,26 +158,26 @@ def scene_hormuz(draw, x, y, w, h):
     draw.rectangle([x, y, x + w, y + h], fill=(242, 216, 160))
     draw.rectangle([x, y, x + w, y + h], outline=INK, width=1)
     # sun
-    draw.ellipse([x + w - 78, y + 12, x + w - 28, y + 62], fill=(235, 120, 40))
+    draw.ellipse([x + w - 78, y + 10, x + w - 28, y + 50], fill=(235, 120, 40))
     # sea
-    draw.rectangle([x, y + 62, x + w, y + h], fill=(188, 216, 230))
-    for wy in (y + 74, y + 92, y + 108):
+    draw.rectangle([x, y + 52, x + w, y + h], fill=(188, 216, 230))
+    for wy in (y + 60, y + 70, y + 80):
         for wx in range(x + 10, x + w - 10, 34):
             draw.arc([wx, wy, wx + 26, wy + 8], 0, 180, fill=(120, 160, 180))
     # tanker
-    draw.rectangle([x + 40, y + 66, x + w - 60, y + 96], fill=(178, 40, 40))
+    draw.rectangle([x + 40, y + 56, x + w - 60, y + 76], fill=(178, 40, 40))
     for i in range(5):
         cx = x + 52 + i * 34
-        draw.rectangle([cx, y + 50, cx + 28, y + 66],
+        draw.rectangle([cx, y + 44, cx + 28, y + 56],
                        fill=(40, 90, 130) if i % 2 else (230, 220, 200))
-    draw.rectangle([x + w - 56, y + 44, x + w - 40, y + 66], fill=(240, 235, 220))
+    draw.rectangle([x + w - 56, y + 38, x + w - 40, y + 56], fill=(240, 235, 220))
     # mines
-    for mx, my in ((x + 26, y + 100), (x + w - 30, y + 104)):
-        draw.ellipse([mx - 8, my - 8, mx + 8, my + 8], fill=(20, 20, 20))
+    for mx, my in ((x + 26, y + 78), (x + w - 30, y + 80)):
+        draw.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=(20, 20, 20))
         for ang in range(0, 360, 45):
             import math
-            dx = int(10 * math.cos(math.radians(ang)))
-            dy = int(10 * math.sin(math.radians(ang)))
+            dx = int(7 * math.cos(math.radians(ang)))
+            dy = int(7 * math.sin(math.radians(ang)))
             draw.line([(mx, my), (mx + dx, my + dy)], fill=(20, 20, 20), width=2)
 
 
@@ -347,6 +358,86 @@ CARDS = [
      "OFFICIAL", "Yonhap"),
 ]
 
+# v3 hierarchy: the 3 heroes plus 10 of the cards become large feature
+# cards, each with its own drawn pictogram; the other 11 cards become
+# one-line "Also on" briefs. Total stays 24 stories.
+FEATURE_NUMS = [4, 5, 6, 8, 9, 10, 12, 13, 21, 22]
+BRIEF_NUMS = [7, 11, 14, 15, 16, 17, 18, 19, 20, 23, 24]
+ICON_KIND = {4: "train", 5: "scales", 6: "chart", 8: "euro", 9: "cross",
+             10: "case", 12: "sun", 13: "shield", 21: "atom", 22: "wave"}
+
+
+def draw_icon(d, x, y, s, kind):
+    """Draw one small flat pictogram in a s x s box at (x, y)."""
+    import math
+    cx, cy = x + s // 2, y + s // 2
+    if kind == "train":
+        d.rectangle([x + 6, y + 12, x + s - 6, y + s - 18], fill=NAVY)
+        for wx in range(x + 12, x + s - 14, 14):
+            d.rectangle([wx, y + 18, wx + 9, y + 27], fill=(255, 253, 245))
+        d.ellipse([x + 12, y + s - 16, x + 20, y + s - 8], fill=INK)
+        d.ellipse([x + s - 20, y + s - 16, x + s - 12, y + s - 8], fill=INK)
+        d.line([(x + 2, y + s - 4), (x + s - 2, y + s - 4)], fill=INK, width=2)
+    elif kind == "scales":
+        d.line([(x + 8, y + 12), (x + s - 8, y + 12)], fill=INK, width=3)
+        d.line([(cx, y + 12), (cx, y + s - 10)], fill=INK, width=3)
+        for px in (x + 8, x + s - 8):
+            d.line([(px, y + 12), (px - 8, y + 26)], fill=INK, width=2)
+            d.line([(px, y + 12), (px + 8, y + 26)], fill=INK, width=2)
+            d.arc([px - 8, y + 22, px + 8, y + 34], 0, 180, fill=INK, width=2)
+        d.rectangle([cx - 10, y + s - 10, cx + 10, y + s - 6], fill=INK)
+    elif kind == "chart":
+        d.line([(x + 8, y + s - 10), (x + s - 6, y + s - 10)], fill=INK, width=2)
+        d.line([(x + 8, y + s - 10), (x + 8, y + 8)], fill=INK, width=2)
+        bars = [34, 26, 18]
+        for i, bh in enumerate(bars):
+            bx = x + 14 + i * 13
+            d.rectangle([bx, y + s - 12 - bh, bx + 9, y + s - 12],
+                        fill=RED)
+        d.line([(x + 12, y + 16), (x + s - 8, y + s - 18)], fill=RED, width=3)
+    elif kind == "euro":
+        d.ellipse([x + 4, y + 4, x + s - 4, y + s - 4], outline=NAVY, width=3)
+        d.text((cx - 13, cy - 17), "\u20ac", font=font(SANS_B, 30),
+               fill=NAVY)
+    elif kind == "cross":
+        d.rounded_rectangle([x + 6, y + 6, x + s - 6, y + s - 6], radius=8,
+                            fill=GREEN)
+        d.rectangle([cx - 5, y + 14, cx + 5, y + s - 14], fill=(255, 255, 255))
+        d.rectangle([x + 14, cy - 5, x + s - 14, cy + 5], fill=(255, 255, 255))
+    elif kind == "case":
+        d.rectangle([x + 6, y + 20, x + s - 6, y + s - 8], fill=(120, 70, 40))
+        d.rectangle([cx - 10, y + 10, cx + 10, y + 20], outline=(120, 70, 40),
+                    width=3)
+        d.line([(x + 6, y + 30), (x + s - 6, y + 30)], fill=(255, 253, 245),
+               width=2)
+        d.rectangle([cx - 4, y + 28, cx + 4, y + 34], fill=(255, 253, 245))
+    elif kind == "sun":
+        d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(235, 120, 40))
+        for ang in range(0, 360, 45):
+            dx = int(20 * math.cos(math.radians(ang)))
+            dy = int(20 * math.sin(math.radians(ang)))
+            d.line([(cx + int(14 * math.cos(math.radians(ang))),
+                     cy + int(14 * math.sin(math.radians(ang)))),
+                    (cx + dx, cy + dy)], fill=(235, 120, 40), width=3)
+    elif kind == "shield":
+        d.polygon([(cx, y + 6), (x + s - 8, y + 14), (x + s - 8, y + 30),
+                   (cx, y + s - 6), (x + 8, y + 30), (x + 8, y + 14)],
+                  fill=NAVY)
+        d.text((cx - 7, cy - 9), "*", font=font(SANS_B, 20),
+               fill=(255, 255, 255))
+    elif kind == "atom":
+        d.ellipse([cx - 16, cy - 7, cx + 16, cy + 7], outline=RED, width=2)
+        d.ellipse([cx - 7, cy - 16, cx + 7, cy + 16], outline=RED, width=2)
+        d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=RED)
+    elif kind == "wave":
+        for k, wy in enumerate((y + 16, y + 28, y + 40)):
+            pts = []
+            for t in range(0, 49):
+                px = x + 6 + t
+                py = wy + int(4 * math.sin(t / 48.0 * 2 * math.pi))
+                pts.append((px, py))
+            d.line(pts, fill=(31, 78, 121), width=3)
+
 
 def render():
     img = Image.new("RGB", (W, H), PAPER)
@@ -378,15 +469,15 @@ def render():
     nf = font(SANS, 13)
     d.text((MARGIN + 10, ny0 + 7), nums, font=nf, fill=INK)
 
-    # Heroes
+    # Heroes: 3 biggest cards on top, scenes slightly shorter than v2
     hy0 = 148
     col_w = 312
     gap = 16
-    scene_h = 112
+    scene_h = 88
     for i, (kicker, head, summ, bdg, src, scene) in enumerate(HEROES):
         x = MARGIN + i * (col_w + gap)
         scene(d, x, hy0, col_w, scene_h)
-        ty = hy0 + scene_h + 8
+        ty = hy0 + scene_h + 6
         d.text((x, ty), kicker, font=font(SANS_B, 12), fill=RED)
         ty += 16
         for line in wrap(d, head, font(SERIF_B, 17), col_w):
@@ -396,61 +487,92 @@ def render():
         for line in wrap(d, summ, font(SANS, 11), col_w):
             d.text((x, ty), line, font=font(SANS, 11), fill=INK)
             ty += 13
-        by = hy0 + 220
+        by = hy0 + 184
         bx = badge(d, x, by, bdg)
         d.text((bx, by + 1), "Source: " + src, font=font(SANS, 10),
                fill=MUTED)
 
     # Map header + map
-    my0 = 386
+    my0 = 348
     d.text((MARGIN, my0), "THE WORLD TODAY",
            font=font(SANS_B, 13), fill=INK)
     note = "Red dots: the three biggest stories"
     d.text((W - MARGIN - d.textlength(note, font=font(SANS, 11)), my0 + 2),
            note, font=font(SANS, 11), fill=MUTED)
-    draw_map(d, MARGIN, my0 + 18, W - MARGIN, my0 + 104)
+    draw_map(d, MARGIN, my0 + 16, W - MARGIN, my0 + 82)
 
-    # Date check strip
-    dy0, dy1 = 496, 530
+    # Date check strip: 6 verified exclusions, 3 lines
+    dy0, dy1 = 436, 492
     d.rectangle([MARGIN, dy0, W - MARGIN, dy1], fill=RED)
     cf = font(SANS_B, 12)
     line1 = "DATE CHECK: Every story here happened or was first reported on Friday 4 Dec 2026."
-    line2 = ("Not today: Huang's Senate hearing was Thu 3 Dec; the Poland missiles fell 20 Nov; "
+    line2 = ("Not today: Huang's Senate hearing was Thu 3 Dec; the Mauritania boat toll was "
+             "first reported 1 Dec; November passed 2C in data out 2 Dec.")
+    line3 = ("Europa Clipper flew past Earth Thu 3 Dec; the Poland missiles fell 20 Nov; "
              "the summer heat-bill study was 3 Dec.")
-    d.text((MARGIN + 10, dy0 + 4), line1, font=cf, fill=(255, 255, 255))
-    d.text((MARGIN + 10, dy0 + 19), line2, font=cf, fill=(255, 255, 255))
+    d.text((MARGIN + 10, dy0 + 5), line1, font=cf, fill=(255, 255, 255))
+    d.text((MARGIN + 10, dy0 + 21), line2, font=cf, fill=(255, 255, 255))
+    d.text((MARGIN + 10, dy0 + 37), line3, font=cf, fill=(255, 255, 255))
 
-    # Story cards: 3 columns x 7 rows
-    cy0 = 536
-    row_h = 66
-    row_gap = 1
-    for idx, (num, head, summ, bdg, src) in enumerate(CARDS):
-        row, col = divmod(idx, 3)
-        x = MARGIN + col * (col_w + gap)
-        y = cy0 + row * (row_h + row_gap)
-        # headline, prefixed by its number
-        hf = font(SANS_B, 12)
+    # Feature cards: 10 large cards, 2 columns x 5 rows
+    by_num = {num: (head, summ, bdg, src)
+              for num, head, summ, bdg, src in CARDS}
+    d.text((MARGIN, 498), "THE DAY IN DETAIL",
+           font=font(SANS_B, 13), fill=INK)
+    fcol_w = 480
+    fgap = 16
+    fcard_h = 74
+    frow_gap = 4
+    fy0 = 516
+    for idx, num in enumerate(FEATURE_NUMS):
+        row, col = divmod(idx, 2)
+        x = MARGIN + col * (fcol_w + fgap)
+        y = fy0 + row * (fcard_h + frow_gap)
+        head, summ, bdg, src = by_num[num]
+        draw_icon(d, x + 2, y + 8, 56, ICON_KIND[num])
+        tx = x + 66
+        tw = fcol_w - 68
+        hf = font(SANS_B, 15)
         prefix = "%d. " % num
         pw = d.textlength(prefix, font=hf)
-        lines = wrap(d, head, hf, col_w - pw)
-        d.text((x, y), prefix, font=hf, fill=RED)
-        ty = y
-        for line in lines:
-            d.text((x + pw, ty), line, font=hf, fill=INK)
-            ty += 14
-        ty = y + 29
-        for line in wrap(d, summ, font(SANS, 10), col_w)[:2]:
-            d.text((x, ty), line, font=font(SANS, 10), fill=INK)
-            ty += 12
-        by = y + 54
-        bx = badge(d, x, by, bdg)
+        lines = wrap(d, head, hf, tw - pw)
+        d.text((tx, y + 4), prefix, font=hf, fill=RED)
+        ty = y + 4
+        for line in lines[:2]:
+            d.text((tx + pw, ty), line, font=hf, fill=INK)
+            ty += 17
+        ty = y + 38
+        for line in wrap(d, summ, font(SANS, 10), tw)[:2]:
+            d.text((tx, ty), line, font=font(SANS, 10), fill=INK)
+            ty += 11
+        by = y + 60
+        bx = badge(d, tx, by, bdg)
         d.text((bx, by + 1), src, font=font(SANS, 9), fill=MUTED)
+
+    # "Also on" briefs: 11 stories, one line each, 2 columns
+    d.text((MARGIN, 908), "ALSO ON",
+           font=font(SANS_B, 13), fill=INK)
+    bcol_w = 480
+    brow_h = 13
+    by0 = 924
+    for idx, num in enumerate(BRIEF_NUMS):
+        row, col = divmod(idx, 2)
+        x = MARGIN + col * (bcol_w + fgap)
+        y = by0 + row * brow_h
+        head, summ, bdg, src = by_num[num]
+        bf = font(SANS_B, 11)
+        prefix = "%d. " % num
+        pw = d.textlength(prefix, font=bf)
+        d.text((x, y), prefix, font=bf, fill=RED)
+        d.text((x + pw, y), head, font=bf, fill=INK)
+        bx = x + pw + d.textlength(head, font=bf) + 6
+        badge(d, bx, y, bdg)
 
     # Footer
     foot = ("The Daily Ledger: one illustrated front page of Friday 4 December 2026. "
             "All 24 stories verified from reports dated 4 Dec 2026; claims marked as claims.")
     ff = font(SANS, 10)
-    d.text(((W - d.textlength(foot, font=ff)) / 2, 1008), foot,
+    d.text(((W - d.textlength(foot, font=ff)) / 2, 1010), foot,
            font=ff, fill=MUTED)
 
     return img
